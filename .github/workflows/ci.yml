@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m pip install -e .
+      - name: Format and lint
+        run: |
+          ruff format --check .
+          ruff check .
+      - name: Tests (synthetic fixture; the real UCI test is skipped without data)
+        run: python -m pytest
+      - name: Headless demo
+        run: python -m bike_demand demo --no-ui --out outputs/ci

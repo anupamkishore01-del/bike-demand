@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bike-demand"
+version = "0.1.0"
+description = "Next-hour bike rental forecast: does a tree model beat 'same hour last week'?"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.1",
+    "numpy>=2.5",
+    "scikit-learn>=1.10",
+    "altair>=6.4",
+    "streamlit>=1.69",
+]
+
+[project.scripts]
+bike-demand = "bike_demand.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

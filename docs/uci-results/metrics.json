@@ -1,0 +1,150 @@
+{
+  "label": "UCI Bike Sharing hour.csv (Fanaee-T, 2013)",
+  "units": "rentals per hour; signed error = forecast - actual",
+  "citation": "Fanaee-T, H. (2013). Bike Sharing [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894 (licence: CC BY 4.0)",
+  "source_url": "https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip",
+  "provenance": {
+    "file_name": "hour.csv",
+    "sha256": "e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f",
+    "rows": 17379,
+    "first_timestamp": "2011-01-01 00:00:00",
+    "last_timestamp": "2012-12-31 23:00:00",
+    "grid_hours": 17544,
+    "missing_hours": 165
+  },
+  "split": {
+    "first_timestamp": "2011-01-01 00:00:00",
+    "train_end_exclusive": "2012-10-09 00:00:00",
+    "test_start": "2012-10-09 00:00:00",
+    "test_end_exclusive": "2013-01-01 00:00:00",
+    "folds": [
+      {
+        "train_end_exclusive": "2012-07-17 00:00:00",
+        "val_start": "2012-07-17 00:00:00",
+        "val_end_exclusive": "2012-08-14 00:00:00"
+      },
+      {
+        "train_end_exclusive": "2012-08-14 00:00:00",
+        "val_start": "2012-08-14 00:00:00",
+        "val_end_exclusive": "2012-09-11 00:00:00"
+      },
+      {
+        "train_end_exclusive": "2012-09-11 00:00:00",
+        "val_start": "2012-09-11 00:00:00",
+        "val_end_exclusive": "2012-10-09 00:00:00"
+      }
+    ]
+  },
+  "commute_windows": [
+    [
+      7,
+      9
+    ],
+    [
+      16,
+      18
+    ]
+  ],
+  "seed": 42,
+  "model": {
+    "chosen": "balanced",
+    "params": {
+      "max_leaf_nodes": 15,
+      "learning_rate": 0.05,
+      "max_iter": 400
+    },
+    "candidates": {
+      "shallow": {
+        "max_depth": 3,
+        "learning_rate": 0.1,
+        "max_iter": 200
+      },
+      "balanced": {
+        "max_leaf_nodes": 15,
+        "learning_rate": 0.05,
+        "max_iter": 400
+      },
+      "deep": {
+        "max_leaf_nodes": 63,
+        "learning_rate": 0.03,
+        "max_iter": 600,
+        "min_samples_leaf": 40,
+        "l2_regularization": 1.0
+      }
+    },
+    "feature_columns": [
+      "lag_1",
+      "lag_24",
+      "lag_168",
+      "roll_mean_24",
+      "roll_mean_168",
+      "hour",
+      "dayofweek",
+      "month",
+      "is_holiday",
+      "is_workingday"
+    ],
+    "calendar_columns": [
+      "hour",
+      "dayofweek",
+      "month",
+      "is_holiday",
+      "is_workingday"
+    ],
+    "early_stopping": false
+  },
+  "selection_mean_mae": {
+    "shallow": 35.571032119547624,
+    "balanced": 32.074459207825896,
+    "deep": 33.411462754991845
+  },
+  "test": {
+    "n_hours": 2016,
+    "n_observed": 1976,
+    "n_missing_hours": 40,
+    "n_scored": 1937,
+    "coverage": 0.9802631578947368,
+    "model": {
+      "mae": 26.229802627056724,
+      "rmse": 41.30298886112266,
+      "bias": 1.49084001705897
+    },
+    "baseline": {
+      "mae": 70.46928239545689,
+      "rmse": 117.35272407668641,
+      "bias": 15.3902942694889
+    },
+    "mae_improvement_pct": 62.77838834818652,
+    "model_beats_baseline": true,
+    "peak": {
+      "n": 324,
+      "model_mae": 48.12711864399455,
+      "baseline_mae": 126.41975308641975
+    },
+    "off_peak": {
+      "n": 1613,
+      "model_mae": 21.831333693710256,
+      "baseline_mae": 59.230626162430255
+    }
+  },
+  "highlights": {
+    "largest_underprediction": {
+      "timestamp": "2012-10-15 08:00:00",
+      "actual": 737.0,
+      "forecast": 503.02921919300985,
+      "error": -233.97078080699015
+    },
+    "worst_week": {
+      "week_start": "2012-10-16 00:00:00",
+      "model_mae": 36.29357904132297,
+      "baseline_mae": 51.595238095238095,
+      "model_bias": -2.8053952383848584,
+      "demand_change_vs_last_week_pct": 2.763705259689453
+    }
+  },
+  "environment": {
+    "python": "3.13.1",
+    "pandas": "3.0.2",
+    "scikit_learn": "1.10.0"
+  }
+}

@@ -1,0 +1,16 @@
+# environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+# raw data and local run outputs (the UCI file is downloaded, never committed)
+data/raw/
+outputs/
+# local configuration / secrets
+.env
+.streamlit/secrets.toml
